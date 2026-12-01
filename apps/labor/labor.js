@@ -62,6 +62,67 @@
     "<p>Die Zauberkunst erzeugt diesen Moment zuverlässig und mit wenig Aufwand. Wer ein Kunststück sieht, fragt sofort: Wie kann das sein? Mit derselben Frage beginnt jede Wissenschaft. Darum ist jedes Kunststück in diesem Labor auch ein kleines Experiment nach dem Dreiklang Spielen, Staunen, Erkennen. Mehr dazu unter <a href=\"/hintergrund/\" target=\"_blank\" rel=\"noopener\">Hintergrund</a> und im Buch „Wissenschaft und Zauberkunst“.</p>" +
     "<p><strong>So funktioniert das Labor.</strong> Hinter jeder Tür wartet ein Abenteuer. Welche Türen offen sind, hängt davon ab, mit welchem Schlüssel du gekommen bist. Geh nah an eine Tür, dann verrät dir das Schild, was dahinter liegt.</p>";
 
+
+  // ------------------------------------------------------------------ Englisch
+  var LANG = (typeof document !== "undefined" && document.documentElement &&
+              document.documentElement.lang === "en") ? "en" : "de";
+  var UI = {
+    de: { base: "/", guest: "Gast", mat: "WILLKOMMEN", open: "Die Tür ist offen", locked: "Verschlossen", enter: "Tritt ein!",
+      mist: "In dieser Kugel zieht noch Nebel. Das Video ist in Arbeit.", watch: "Video ansehen", big: "⛶ Groß ansehen",
+      videoNote: 'Erst beim Klick wird das Video von YouTube geladen. <a href="/datenschutz/#labor" target="_blank" rel="noopener">Datenschutz</a>',
+      read: "Ganze Anleitung lesen", newTab: "Öffnet in einem neuen Tab, du bleibst im Labor.", video: "Video: ",
+      keyOpens: "Dein Schlüssel öffnet: ", allLocked: "Alle Türen sind noch verschlossen. Geh nah heran: Die Schilder verraten, was dahinter wartet.",
+      back: "Willkommen zurück. Das Buch auf dem Pult erklärt, wie das Labor funktioniert.", article: /^(Die|Das) / },
+    en: { base: "/en/", guest: "Guest", mat: "WELCOME", open: "The door is open", locked: "Locked", enter: "Step inside!",
+      mist: "Mist still swirls in this globe. The video is in the making.", watch: "Watch the video", big: "⛶ Full screen",
+      videoNote: 'The video is loaded from YouTube only when you click. <a href="/en/privacy/#lab" target="_blank" rel="noopener">Privacy</a>',
+      read: "Read the full instructions", newTab: "Opens in a new tab, so you stay in the lab.", video: "Video: ",
+      keyOpens: "Your key opens: ", allLocked: "All doors are still locked. Walk up to one: the signs tell you what is waiting behind it.",
+      back: "Welcome back. The book on the lectern explains how the lab works.", article: /^The / }
+  }[LANG];
+
+  if (LANG === "en") {
+    var EN_ROOMS = {
+      kab: ["The Wonder Cabinet", "basic kit",
+        "Four small experiments from the basic kit box: three boxes, a pendulum, symbol chips and a folded card.",
+        "The key is on the basic kit box. Scan its QR code."],
+      werk: ["The Workshop", "magic case",
+        "A motor in your hand, a rolling track that contradicts the formula, a tube in front of a mirror and a thread that becomes whole again.",
+        "Only the key of the whole magic case opens this door: the QR code of the compact box."],
+      wun: ["The Cabinet of Curiosities", "add-on box",
+        "The board of wonders, the reversible box and an AI that learns with matches.",
+        "The key sits in the bottom of the add-on box. Scan the QR code there."]
+    };
+    Object.keys(EN_ROOMS).forEach(function (id) {
+      var e = EN_ROOMS[id], r = ROOMS[id];
+      r.name = e[0]; r.kit = e[1]; r.teaser = e[2]; r.key = e[3];
+    });
+    var EN_ST = {
+      C: ["The Baffling Boxes", "Charpentier boxes", "Three identical boxes in a stack, and the top one alone feels heavier than all three together."],
+      P: ["The pendulum that follows your thoughts", "Pendulum", "Your spectator only thinks “left, right”, and the pendulum swings. With Chevreul’s checks."],
+      Z: ["Master of Chance", "Symbol chips", "Seven chips, a chance experiment your spectator shakes themselves, and you know in advance which one will be left."],
+      T: ["The trapdoor", "Folded card", "A card with a small door. A few folds, and in the end it is turned over."],
+      H: ["The Motor in Your Hand", "Homopolar motor", "The simplest electric motor in the world: battery, screw, magnet and a piece of wire, and it spins."],
+      E: ["Measure first, then calculate", "Ellipse rolling track", "Six discs, one rolling track: measure the circumference first, then check it with a convincing formula that does not fit."],
+      M: ["Circle or square?", "Ambiguous cylinder", "A tube in front of a mirror: from the front its rim is a circle, in the mirror a square."],
+      F: ["The Hindu thread", "3D-printed thread card", "A thread is broken into pieces and is whole again at the end. With a story after Nick Lewin."],
+      B: ["Only the question remains", "Board of wonders", "Your spectator moves freely across nine squares, something is taken away after every move, and in the end their coin stands on the question mark. With the story as audio."],
+      I: ["The reversible box", "Inverter with ball box", "One ball alone runs to the box, two together keep their distance. Turned over, it stops working."],
+      N: ["The AI made of pins and beads", "NIM learning board", "A pegboard, a draw box and coloured beads play NIM against your audience and learn from every defeat, without electricity."]
+    };
+    STATIONS.forEach(function (st) {
+      var e = EN_ST[st.id];
+      if (e) { st.title = e[0]; st.sub = e[1]; st.text = e[2]; }
+    });
+    INTRO_LEFT =
+      "<h2>What this is about</h2>" +
+      "<p>Knowledge has never been as easy to get as it is today, and yet distrust of science keeps growing. More facts alone do little about it. The legal scholar Dan Kahan showed that people with more scientific knowledge are often even further apart on contested issues: they use what they know to defend the views of their own group.</p>" +
+      "<p>What is missing is wonder. We feel wonder when the world turns out differently from what we expected. The brain predicted something, and something else happened. In that moment it does not defend itself, it learns. The philosopher Helen De Cruz therefore describes wonder as a feeling that tells us: your picture of the world needs revising.</p>";
+    INTRO_RIGHT =
+      "<p>Magic creates this moment reliably and with little effort. Anyone who sees a trick immediately asks: how can that be? Every science begins with the same question. That is why each trick in this lab is also a small experiment along the triad of playing, wondering, understanding. More under <a href=\"/en/background/\" target=\"_blank\" rel=\"noopener\">Background</a> and in the book “Wissenschaft und Zauberkunst” (Science and Magic).</p>" +
+      "<p><strong>How the lab works.</strong> Behind every door an adventure is waiting. Which doors are open depends on the key you came with. Walk up to a door and its sign tells you what lies behind it.</p>";
+  }
+
   // Herkunftscode → Räume
   var CODE_ROOMS = {
     K: ["kab", "werk", "wun"],
@@ -206,6 +267,7 @@
   }
 
   // ------------------------------------------------------------------ Avatare
+  var AV_EN = { zauberer: "Wizard", forscherin: "Scientist", kaninchen: "Rabbit", eule: "Owl", roboter: "Robot", katze: "Cat" };
   var AVATARS = [
     { id: "zauberer", name: "Zauberer" },
     { id: "forscherin", name: "Forscherin" },
@@ -473,7 +535,7 @@
     c.strokeStyle = "rgba(232,183,58,.4)"; c.lineWidth = 1; c.strokeRect(16 * T + 10, 18 * T + 10, 10 * T - 20, 7 * T - 20);
     c.fillStyle = "#3a3026"; rrect(c, 19.5 * T, 28 * T + 4, 3 * T, T - 6, 4); c.fill();
     c.fillStyle = "#C89B14"; c.font = "bold 11px Georgia, serif"; c.textAlign = "center"; c.textBaseline = "middle";
-    c.fillText("WILLKOMMEN", 21 * T, 28.5 * T + 1);
+    c.fillText(UI.mat, 21 * T, 28.5 * T + 1);
     // Tafeln an der Rückwand
     chalkboard(c, 5, 0, 4, "?");
     chalkboard(c, 19, 0, 4, "U = πd ?");
@@ -536,7 +598,7 @@
   // ------------------------------------------------------------------ Zustand
   var canvas, ctx, mapImg, dpr = 1, vw = 0, vh = 0, zoom = 1;
   var cam = { x: 0, y: 0 };
-  var player = { x: 21, y: 27.5, dir: "up", moving: false, kind: "zauberer", name: "Gast" };
+  var player = { x: 21, y: 27.5, dir: "up", moving: false, kind: "zauberer", name: UI.guest };
   var keys = {}, path = [], stuck = 0;
   var started = false, time = 0;
   var activeStation = null, dismissed = null, activeDoor = null;
@@ -734,8 +796,8 @@
         "<h2>" + esc(s.title) + "</h2><p class=\"sub\">" + esc(s.sub) + "</p>" +
         '<p class="room">' + esc(ROOMS[s.room].name) + " · " + esc(ROOMS[s.room].kit) + "</p>";
       right.innerHTML = "<p>" + esc(s.text) + "</p>" +
-        '<a class="go-link" href="/' + encodeURIComponent(s.id) + '/" target="_blank" rel="noopener">Ganze Anleitung lesen &#8599;</a>' +
-        '<p class="sub" style="margin-top:8px">Öffnet in einem neuen Tab, du bleibst im Labor.</p>';
+        '<a class="go-link" href="' + UI.base + encodeURIComponent(s.id) + '/" target="_blank" rel="noopener">' + UI.read + ' &#8599;</a>' +
+        '<p class="sub" style="margin-top:8px">' + UI.newTab + '</p>';
       orbWrap.hidden = false;
       setupOrb(s);
     }
@@ -774,22 +836,22 @@
     orb.innerHTML = "";
     cap.innerHTML = "";
     if (!id) {
-      orb.innerHTML = '<div class="orb-empty">In dieser Kugel zieht noch Nebel. Das Video ist in Arbeit.</div>';
+      orb.innerHTML = '<div class="orb-empty">' + UI.mist + '</div>';
       return;
     }
     var btn = document.createElement("button");
     btn.className = "orb-play"; btn.type = "button";
-    btn.innerHTML = '<span class="tri">&#9654;</span><span>Video ansehen</span>';
+    btn.innerHTML = '<span class="tri">&#9654;</span><span>' + UI.watch + '</span>';
     btn.addEventListener("click", function () {
       var f = document.createElement("iframe");
       f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?autoplay=1&rel=0&modestbranding=1&playsinline=1";
-      f.title = "Video: " + s.title;
+      f.title = UI.video + s.title;
       f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
       f.allowFullscreen = true;
       orb.innerHTML = ""; orb.appendChild(f); orb.classList.add("playing");
       cap.innerHTML = "";
       var big = document.createElement("button");
-      big.type = "button"; big.textContent = "⛶ Groß ansehen";
+      big.type = "button"; big.textContent = UI.big;
       big.addEventListener("click", function () {
         var fn = f.requestFullscreen || f.webkitRequestFullscreen;
         if (fn) fn.call(f);
@@ -797,17 +859,17 @@
       cap.appendChild(big);
     });
     orb.appendChild(btn);
-    cap.innerHTML = 'Erst beim Klick wird das Video von YouTube geladen. <a href="/datenschutz/#labor" target="_blank" rel="noopener">Datenschutz</a>';
+    cap.innerHTML = UI.videoNote;
   }
 
   function showSign(id) {
     var sign = $("sign");
     if (!id) { sign.hidden = true; return; }
     var r = ROOMS[id];
-    $("sign-kicker").textContent = open[id] ? "Die Tür ist offen" : "Verschlossen";
+    $("sign-kicker").textContent = open[id] ? UI.open : UI.locked;
     $("sign-title").textContent = r.name;
     $("sign-text").textContent = r.teaser;
-    $("sign-key").textContent = open[id] ? "Tritt ein!" : r.key;
+    $("sign-key").textContent = open[id] ? UI.enter : r.key;
     sign.hidden = false;
     sign.style.animation = "none"; void sign.offsetWidth; sign.style.animation = "";
   }
@@ -818,7 +880,7 @@
     ROOM_ORDER.forEach(function (id) {
       var el = document.createElement("span");
       el.className = "hud-key" + (open[id] ? " open" : "");
-      el.textContent = (open[id] ? "🔑 " : "🔒 ") + ROOMS[id].name.replace(/^Die |^Das /, "");
+      el.textContent = (open[id] ? "🔑 " : "🔒 ") + ROOMS[id].name.replace(UI.article, "");
       box.appendChild(el);
     });
   }
@@ -842,7 +904,7 @@
       var cv = document.createElement("canvas");
       cv.width = 144; cv.height = 168;
       b.appendChild(cv);
-      b.appendChild(document.createTextNode(a.name));
+      b.appendChild(document.createTextNode(LANG === "en" ? AV_EN[a.id] : a.name));
       b.addEventListener("click", function () {
         player.kind = a.id;
         Array.prototype.forEach.call(box.children, function (el) { el.setAttribute("aria-checked", "false"); });
@@ -868,7 +930,7 @@
 
   function enter() {
     var nm = $("name").value.trim().slice(0, 16);
-    player.name = nm || "Gast";
+    player.name = nm || UI.guest;
     store("wuz-labor-avatar", player.kind);
     if (nm) store("wuz-labor-name", nm);
     $("start").hidden = true;
@@ -925,6 +987,8 @@
 
   function init() {
     canvas = $("world"); ctx = canvas.getContext("2d");
+    var langLink = $("hud-lang");
+    if (langLink && location.search) langLink.href += location.search;
     VIDEOS = window.WUZ_TRICK_VIDEOS || {};
 
     // Türen: gespeicherte + neue Schlüssel
@@ -949,9 +1013,9 @@
 
     var anyOpen = ROOM_ORDER.some(function (id) { return open[id]; });
     welcome = function () {
-      if (newly.length) toast("Dein Schlüssel öffnet: " + newly.join(", ") + ".");
-      else if (!anyOpen) toast("Alle Türen sind noch verschlossen. Geh nah heran: Die Schilder verraten, was dahinter wartet.");
-      else toast("Willkommen zurück. Das Buch auf dem Pult erklärt, wie das Labor funktioniert.");
+      if (newly.length) toast(UI.keyOpens + newly.join(", ") + ".");
+      else if (!anyOpen) toast(UI.allLocked);
+      else toast(UI.back);
     };
 
     var last = performance.now();

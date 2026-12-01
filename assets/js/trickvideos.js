@@ -6,6 +6,8 @@
     Z: "PTe0kkg2Yyg", P: "OESKTOXCUjA", C: "EWPEpj-YEO8", H: "", N: "", A: "", E: "", M: "", W: "", I: "", B: "", F: ""
   };
 
+  window.WUZ_TRICK_VIDEOS = VIDEOS;   // auch für /apps/labor/
+
   var box = document.querySelector(".trick-videos[data-trick]");
   if (!box) return;
   var en = document.documentElement.lang === "en";

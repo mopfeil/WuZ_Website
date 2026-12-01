@@ -540,7 +540,7 @@
   var keys = {}, path = [], stuck = 0;
   var started = false, time = 0;
   var activeStation = null, dismissed = null, activeDoor = null;
-  var VIDEOS = {}, welcome = null;
+  var VIDEOS = {}, welcome = null, holdBlocked = false;
 
   function store(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* egal */ } }
   function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -581,16 +581,17 @@
       else { dx = ddx / dist * speed; dy = ddy / dist * speed; }
     }
     player.moving = !!(dx || dy);
+    var walked = false;
     if (player.moving) {
       if (Math.abs(dx) > Math.abs(dy)) player.dir = dx < 0 ? "left" : "right";
       else player.dir = dy < 0 ? "up" : "down";
       if (!moveBy(dx, dy)) {
         stuck += dt;
         if (stuck > 0.4) { path = []; stuck = 0; }
-      } else stuck = 0;
+      } else { stuck = 0; walked = true; }
       revealAround(player.x, player.y);
     }
-    checkProximity();
+    checkProximity(walked);
   }
 
   function nearestStation() {
@@ -613,13 +614,15 @@
     return best;
   }
 
-  function checkProximity() {
+  // Buch und Kugel gehen erst auf, wenn man am Tisch stehen bleibt (oder gegen ihn läuft)
+  function checkProximity(walked) {
     var s = nearestStation();
     if (s !== activeStation) {
+      closePanel();
       activeStation = s;
-      if (s && s !== dismissed) openPanel(s); else closePanel();
-      if (!s) dismissed = null;
+      dismissed = null;
     }
+    if (s && !walked && s !== dismissed && $("panel").hidden) openPanel(s);
     var d = nearestDoor();
     if (d !== activeDoor) { activeDoor = d; showSign(d); }
   }
@@ -717,6 +720,10 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function (ch) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]; }); }
 
   function openPanel(s) {
+    // am Tisch stehen bleiben; eine noch gedrückte Taste zählt erst nach dem Loslassen wieder
+    path = [];
+    if (keys.left || keys.right || keys.up || keys.down) holdBlocked = true;
+    keys = {};
     var left = $("page-left"), right = $("page-right"), orbWrap = $("orb-wrap");
     if (s.id === "start") {
       left.innerHTML = INTRO_LEFT;
@@ -741,6 +748,13 @@
     inner.style.transformOrigin = (bx - rect.left) + "px " + (by - rect.top) + "px";
     void inner.offsetWidth;
     inner.classList.remove("zoom");
+  }
+
+  // vom Spieler geschlossen: bleibt zu, bis man sich vom Tisch entfernt hat
+  function dismissPanel() {
+    if ($("panel").hidden) return;
+    dismissed = activeStation;
+    closePanel();
   }
 
   function closePanel() {
@@ -872,28 +886,36 @@
     window.addEventListener("keydown", function (e) {
       if (!started) { if (e.key === "Enter") enter(); return; }
       if (e.target && e.target.tagName === "INPUT") return;
-      if (map[e.code]) { keys[map[e.code]] = true; e.preventDefault(); }
-      if (e.key === "Escape" && !$("panel").hidden) { dismissed = activeStation; closePanel(); }
+      if (map[e.code]) {
+        e.preventDefault();
+        if (e.repeat && holdBlocked) return;   // Taste noch vom Hinlaufen gedrückt
+        holdBlocked = false;
+        dismissPanel();                        // neuer Schritt: Buch und Kugel weg
+        keys[map[e.code]] = true;
+      }
+      if (e.key === "Escape") dismissPanel();
       if ((e.key === "Enter" || e.key === "e" || e.key === "E") && activeStation && $("panel").hidden) {
         dismissed = null; openPanel(activeStation);
       }
     });
-    window.addEventListener("keyup", function (e) { if (map[e.code]) keys[map[e.code]] = false; });
+    window.addEventListener("keyup", function (e) { if (map[e.code]) { keys[map[e.code]] = false; holdBlocked = false; } });
     window.addEventListener("blur", function () { keys = {}; });
 
     canvas.addEventListener("pointerdown", function (e) {
       if (!started) return;
       var wx = e.clientX / zoom + cam.x, wy = e.clientY / zoom + cam.y;
       var tx = Math.floor(wx / T), ty = Math.floor(wy / T);
-      walkTo(tx, ty);
-      // Tippen auf einen Tisch in der Nähe öffnet ihn wieder
-      if (activeStation && $("panel").hidden) {
-        var s = activeStation;
-        if (tx >= s.tx && tx <= s.tx + (s.noOrb ? 1 : 2) && ty === s.ty) { dismissed = null; openPanel(s); }
+      // Tippen auf den Tisch, an dem man steht, öffnet ihn wieder; sonst losgehen
+      var s = activeStation;
+      if (s && tx >= s.tx && tx <= s.tx + (s.noOrb ? 1 : 2) && ty === s.ty) {
+        if ($("panel").hidden) { dismissed = null; openPanel(s); }
+        return;
       }
+      dismissPanel();
+      walkTo(tx, ty);
     });
 
-    $("panel-close").addEventListener("click", function () { dismissed = activeStation; closePanel(); });
+    $("panel-close").addEventListener("click", function (e) { e.stopPropagation(); dismissPanel(); });
     $("go").addEventListener("click", enter);
     window.addEventListener("resize", resize);
   }

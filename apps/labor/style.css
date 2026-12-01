@@ -9,6 +9,7 @@
   --sans:"Avenir Next","Gill Sans","Segoe UI",Calibri,"Trebuchet MS",Helvetica,Arial,sans-serif;
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html,body{margin:0;height:100%;overflow:hidden;background:#0a1226;color:var(--paper);font-family:var(--sans)}
 canvas#world{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;display:block;touch-action:none;cursor:pointer}
 

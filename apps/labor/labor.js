@@ -59,7 +59,7 @@
     "<p>Noch nie war Wissen so leicht zu haben wie heute, und trotzdem wächst das Misstrauen gegenüber der Wissenschaft. Mehr Fakten allein helfen dabei wenig. Der Rechtswissenschaftler Dan Kahan hat gezeigt, dass Menschen mit mehr naturwissenschaftlichem Wissen bei Streitthemen oft noch weiter auseinanderliegen: Sie nutzen ihr Wissen, um die Meinung der eigenen Gruppe zu verteidigen.</p>" +
     "<p>Was fehlt, ist das Staunen. Wir staunen, wenn die Welt anders ist als erwartet. Das Gehirn hat etwas vorhergesagt, und es kam anders. In diesem Moment verteidigt es sich nicht, es lernt. Die Philosophin Helen De Cruz beschreibt Staunen deshalb als ein Gefühl, das uns meldet: Dein Bild von der Welt muss überarbeitet werden.</p>";
   var INTRO_RIGHT =
-    "<p>Die Zauberkunst erzeugt diesen Moment zuverlässig und mit wenig Aufwand. Wer ein Kunststück sieht, fragt sofort: Wie kann das sein? Mit derselben Frage beginnt jede Wissenschaft. Darum ist jedes Kunststück in diesem Labor auch ein kleines Experiment nach dem Dreiklang Spielen, Staunen, Erkennen. Mehr dazu unter <a href=\"/hintergrund/\">Hintergrund</a> und im Buch „Wissenschaft und Zauberkunst“.</p>" +
+    "<p>Die Zauberkunst erzeugt diesen Moment zuverlässig und mit wenig Aufwand. Wer ein Kunststück sieht, fragt sofort: Wie kann das sein? Mit derselben Frage beginnt jede Wissenschaft. Darum ist jedes Kunststück in diesem Labor auch ein kleines Experiment nach dem Dreiklang Spielen, Staunen, Erkennen. Mehr dazu unter <a href=\"/hintergrund/\" target=\"_blank\" rel=\"noopener\">Hintergrund</a> und im Buch „Wissenschaft und Zauberkunst“.</p>" +
     "<p><strong>So funktioniert das Labor.</strong> Hinter jeder Tür wartet ein Abenteuer. Welche Türen offen sind, hängt davon ab, mit welchem Schlüssel du gekommen bist. Geh nah an eine Tür, dann verrät dir das Schild, was dahinter liegt.</p>";
 
   // Herkunftscode → Räume
@@ -734,7 +734,8 @@
         "<h2>" + esc(s.title) + "</h2><p class=\"sub\">" + esc(s.sub) + "</p>" +
         '<p class="room">' + esc(ROOMS[s.room].name) + " · " + esc(ROOMS[s.room].kit) + "</p>";
       right.innerHTML = "<p>" + esc(s.text) + "</p>" +
-        '<a class="go-link" href="/' + encodeURIComponent(s.id) + '/">Ganze Anleitung lesen &#8594;</a>';
+        '<a class="go-link" href="/' + encodeURIComponent(s.id) + '/" target="_blank" rel="noopener">Ganze Anleitung lesen &#8599;</a>' +
+        '<p class="sub" style="margin-top:8px">Öffnet in einem neuen Tab, du bleibst im Labor.</p>';
       orbWrap.hidden = false;
       setupOrb(s);
     }
@@ -742,6 +743,7 @@
     var panel = $("panel"), inner = $("panel-inner");
     inner.classList.add("zoom");
     panel.hidden = false;
+    panel.style.display = "";
     // Aufzoomen vom Buch auf dem Tisch aus
     var bx = ((s.tx + 1) * T - cam.x) * zoom, by = ((s.ty + 0.4) * T - cam.y) * zoom;
     var rect = inner.getBoundingClientRect();
@@ -761,6 +763,7 @@
     var panel = $("panel");
     if (panel.hidden) return;
     panel.hidden = true;
+    panel.style.display = "none";
     $("orb").innerHTML = "";
     $("orb").classList.remove("playing");
   }

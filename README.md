@@ -25,6 +25,8 @@ apps/abstimmung-75/     ArUco-Abstimmung 75 (PWA, Kopie aus Code/WebApp75; 7,5-c
 apps/quantumlinguistic-fusi/  Minimal-FuSi: quantenlinguistische Prüfschicht für LLMs (Build aus
                         quantumlinguistic, `tools/build.py --app fusi`). Nirgends verlinkt, noindex;
                         passwortgeschützt (gleiches Passwort wie apps/quantumlinguistic/), nur Chiffretext
+apps/quantumlinguistic-code/  Minimal-Code: Strukturnachweis für LLM-erzeugten Quelltext (Build aus
+                              quantumlinguisticapp, tools/build.py --app code; verschlüsselt)
 apps/familienaufgaben/  Private Familien-App (PWA, Kopie aus Code/Familienaufgaben). Nirgends verlinkt,
                         noindex; api/sync.php (PHP) legt verschlüsselte Sync-Daten in api/data/ ab
                         (per .gitignore ausgenommen, entsteht nur auf dem Server)

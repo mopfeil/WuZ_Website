@@ -1,5 +1,5 @@
 <?php
-// Passwortschranke fuer /apps/napoleon-ring/ (Ordnerebene).
+// Passwortschranke fuer /apps/getme-ring/ (Ordnerebene).
 //
 // Die .htaccess leitet JEDE Anfrage unterhalb dieses Ordners hierher. Ohne gueltige
 // Sitzung wird nur das Anmeldeformular ausgeliefert.
@@ -13,7 +13,7 @@
 
 declare(strict_types=1);
 
-const BASE      = '/apps/napoleon-ring/';
+const BASE      = '/apps/getme-ring/';
 const ENC_DIR   = __DIR__ . '/enc';
 const KEYRING   = __DIR__ . '/keyring.json';
 const SESSION_S = 12 * 3600;   // Anmeldung gilt 12 Stunden
@@ -145,7 +145,7 @@ button:hover{background:#1E3C6E} :focus-visible{outline:3px solid var(--gold);ou
 <p class="k">Nicht öffentlich</p>
 <h1>Polygone, Ringe, Quanten</h1>
 <p>Dieser Bereich ist passwortgeschützt.</p>
-<form method="post" action="/apps/napoleon-ring/" autocomplete="off">
+<form method="post" action="/apps/getme-ring/" autocomplete="off">
 <input type="hidden" name="action" value="login">
 <label for="pw">Passwort</label>
 <input id="pw" name="pw" type="password" required autofocus autocomplete="current-password">

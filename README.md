@@ -27,9 +27,9 @@ apps/quantumlinguistic-fusi/  Minimal-FuSi: quantenlinguistische Pr체fschicht f�
                         passwortgesch체tzt (gleiches Passwort wie apps/quantumlinguistic/), nur Chiffretext
 apps/quantumlinguistic-code/  Minimal-Code: Strukturnachweis f체r LLM-erzeugten Quelltext (Build aus
                               quantumlinguisticapp, tools/build.py --app code; verschl체sselt)
-apps/napoleon-ring/     Interaktive Beispiele, passwortgesch체tzt (gleiches Passwort und gleiche Schranke wie
+apps/getme-ring/        Interaktive Beispiele, passwortgesch체tzt (gleiches Passwort und gleiche Schranke wie
                         apps/quantumlinguistic/), nur Chiffretext. Nirgends verlinkt, noindex. Quelle und Build:
-                        /home/shared/CirculantHamiltonian/web/ (build.py)
+                        /home/shared/CirculantHamiltonian/web/ (build.py). apps/napoleon-ring/ leitet hierher weiter
 apps/familienaufgaben/  Private Familien-App (PWA, Kopie aus Code/Familienaufgaben). Nirgends verlinkt,
                         noindex; api/sync.php (PHP) legt verschl체sselte Sync-Daten in api/data/ ab
                         (per .gitignore ausgenommen, entsteht nur auf dem Server)
